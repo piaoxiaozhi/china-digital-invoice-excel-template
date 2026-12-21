@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国数电发票（20位）Excel台账标准模板下载与COUNTIF查重防错速查卡</title>
+  <meta name="description" content="免费下载13列一票一行发票汇总+18列商品明细双工作表Excel标准模板（.xlsx），附20位数电发票防科学计数法变形设置、SUMPRODUCT+EXACT精确查重公式生成器与月底报销平账清单。" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent-bg: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --ok-bg: #f0fdf4;
+      --ok-text: #166534;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--accent-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 26px; line-height: 1.35; margin: 0 0 12px; }
+    .subtitle { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 19px; margin: 0 0 14px; }
+    h3 { font-size: 16px; margin: 18px 0 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 600; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    .alert {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin: 12px 0;
+    }
+    .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    @media (max-width: 640px) { .sim-grid { grid-template-columns: 1fr; } }
+    .sim-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, monospace;
+      font-size: 14px;
+    }
+    .sim-result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 14px;
+    }
+    ul.checklist { padding-left: 20px; margin: 8px 0; }
+    ul.checklist li { margin-bottom: 6px; font-size: 14.5px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">开源财务效率资产 · MIT License</span>
+      <h1>中国数电发票（20位）与增值税电子发票 Excel 台账标准模板</h1>
+      <p class="subtitle">
+        预设纯文本 <code>@</code> 格式保护 20 位数电票号与 18 位税号不转科学计数法，采用「13 列一票一行汇总 + 18 列商品明细 + 公式速查」三表同簿规范设计。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./templates/china-digital-invoice-ledger-template-2026.xlsx" download>📥 免费下载标准双表模板 (.xlsx)</a>
+        <a class="btn btn-outline" href="https://piaoxiaozhi.com/" target="_blank" rel="noopener">⚡ 在线批量识别发票直出同款双表（票小智）</a>
+        <a class="btn btn-outline" href="https://piaoxiaozhi.com/invoice-template-excel.html" target="_blank" rel="noopener">📋 查看完整台账字段规范</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>一、在线实测：为什么 Excel <code>COUNTIF</code> 查重会在 20 位数电票上翻车？</h2>
+      <p style="font-size:14.5px;color:var(--muted);margin-top:0;">
+        Excel 数值比较仅保留 <strong>15 位</strong>有效精度。输入两张同省同年度开具的 20 位数电票号，对比传统 <code>COUNTIF</code> 与逐字符 <code>EXACT</code> 的判定差异：
+      </p>
+      <div class="sim-grid">
+        <div>
+          <label for="invA" style="font-size:13px;font-weight:600;">发票 A 号码（20 位）</label>
+          <input id="invA" class="sim-input" value="26332000000188240918" maxlength="24" />
+        </div>
+        <div>
+          <label for="invB" style="font-size:13px;font-weight:600;">发票 B 号码（20 位）</label>
+          <input id="invB" class="sim-input" value="26332000000188240919" maxlength="24" />
+        </div>
+      </div>
+      <div id="simOut" class="sim-result"></div>
+
+      <h3>推荐零翻车 Excel 查重公式（直接复制到汇总表辅助列第 2 行）</h3>
+      <pre>=IF(B2="","待核",IF(SUMPRODUCT(--EXACT($B$2:B2,B2))&gt;1,"⚠️重复交票","正常"))</pre>
+      <div class="alert">
+        提示：若同一批报销文件里既混有邮箱导出的电子 PDF，又混有微信拍照件，想要免手工录入直接按票号跨格式查重，可使用 <a href="https://piaoxiaozhi.com/invoice-duplicate-check.html" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">票小智电子发票号码在线查重</a> 自动标记重复票并默认跳过导出。
+      </div>
+    </section>
+
+    <section>
+      <h2>二、「13 列汇总 + 18 列明细」双工作表分工标准</h2>
+      <p style="font-size:14.5px;color:var(--muted);margin-top:0;">
+        报销贴单需要「一张发票占一行」核对总张数与总额，会计记账需要「每一行商品与税率独立展开」。把两张表分置在同一工作簿内，可彻底避免整票总额在多行明细中被重复 <code>SUM</code>。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">工作表</th>
+            <th style="width:52%;">标准列顺序（严格固定）</th>
+            <th style="width:30%;">关键防呆规则</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sheet 1：发票汇总</strong><br/>（13 列 · 一票一行）</td>
+            <td>文件名、<strong>发票号码</strong>、开票日期、购买方名称、<strong>购买方税号</strong>、销售方名称、<strong>销售方税号</strong>、明细行数、合计金额、合计税额、价税合计、开票人、备注</td>
+            <td>票号与购销方税号强制纯文本 <code>@</code>；合计金额/税额/价税合计为原生数值可直接 <code>SUM</code>。</td>
+          </tr>
+          <tr>
+            <td><strong>Sheet 2：发票明细</strong><br/>（18 列 · 逐行商品）</td>
+            <td>文件名、发票号码、开票日期、购买方名称、购买方税号、销售方名称、销售方税号、<strong>项目名称、规格型号、单位、数量、单价、金额、税率、税额、价税合计</strong>、开票人、备注</td>
+            <td>有明细时严格满足 <code>该行价税合计 = 该行金额 + 该行税额</code>，绝不把整票总额重复填入多行。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>三、月底集中理票与报销交单 5 步核对清单</h2>
+      <ul class="checklist">
+        <li><strong>过滤税务局 ZIP 包内同名 XML</strong>：从电子税务局批量下载的压缩包内每张 PDF/OFD 常附带同名 <code>.xml</code>，入表前先剔除避免重复统计（拖入 <a href="https://piaoxiaozhi.com/digital-invoice-to-excel.html" target="_blank" rel="noopener">票小智数电发票转 Excel 工作台</a> 时会在浏览器本地自动跳过 XML）。</li>
+        <li><strong>核对购买方抬头与 18 位税号</strong>：用 <code>=IF(D2="本公司全称","一致","⚠️不符")</code> 一键筛出误开个人抬头或旧公司简称的废票。</li>
+        <li><strong>排查 20 位票号末尾 <code>00000</code></strong>：凡末尾连续出现 5 个零的数电票号，必查原票是否已被科学计数法截断。</li>
+        <li><strong>校验 1 分钱加总尾差</strong>：多行折扣票或手机模糊翻拍件，务必核对 <code>ABS(合计金额 + 合计税额 - 价税合计) &lt; 0.01</code>。</li>
+        <li><strong>原件规范重命名归档</strong>：统一按 <code>开票日期_销售方简称_价税合计_票号后6位.pdf</code> 改名打包，方便审计抽凭一秒定位。</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>
+        开源维护：<a href="https://piaoxiaozhi.com/">票小智（piaoxiaozhi.com）</a> · 批量电子发票（PDF / OFD / 图片 / ZIP）识别导出双表 Excel 与查重归档工具
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var aEl = document.getElementById('invA');
+      var bEl = document.getElementById('invB');
+      var out = document.getElementById('simOut');
+      function update() {
+        var a = (aEl.value || '').trim();
+        var b = (bEl.value || '').trim();
+        var exactSame = a === b && a.length > 0;
+        var first15Same = a.length > 15 && b.length > 15 && /^d+$/.test(a) && /^d+$/.test(b) && a.slice(0, 15) === b.slice(0, 15);
+        if (exactSame) {
+          out.textContent = '判定结果：两张票号完全相同（真重复交票）—— COUNTIF 与 SUMPRODUCT(--EXACT()) 均会标记为重复。';
+        } else if (first15Same) {
+          out.textContent = '⚠️ 触发 15 位精度陷阱：前 15 位均为 ' + a.slice(0, 15) + '，末位不同！普通 COUNTIF 会误判为“重复”，而本模板内置的 SUMPRODUCT(--EXACT()) 可精准识别为两张不同发票。';
+        } else {
+          out.textContent = '判定结果：前 15 位不同（非同批次连号数电票），建议仍统一使用 SUMPRODUCT(--EXACT()) 确保跨月台账 100% 零误判。';
+        }
+      }
+      aEl.addEventListener('input', update);
+      bEl.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
